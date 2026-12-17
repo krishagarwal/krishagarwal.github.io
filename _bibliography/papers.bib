@@ -1,6 +1,40 @@
 ---
 ---
 
+@inproceedings{zhou2026singularitybench,
+  author        = {Yang Zhou* and Krish Agarwal* and Zhuoming Chen* and Zerui Wang and Zhenyu Zhang and Wenshuang Li and Xinpeng Wei and Zhichen Zeng and Jingyu Liu and Jue Wang and Sen Wu and Ziheng Jiang and Zhen Dong and Han Cai and Binhang Yuan and Ying Sheng and Ce Zhang and Bo Li and Beidi Chen},
+  title         = {Singularity-Bench: Can Agents Build Agents?},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2027},
+  month         = {April},
+  location      = {San Francisco, CA, USA},
+  abbr          = {ICLR},
+  preview       = {singularitybench.png},
+  arxiv         = {2611.16591},
+  code          = {https://github.com/Infini-AI-Lab/singularity-bench},
+  website       = {https://infini-ai-lab.github.io/singularity-bench/},
+  abstract      = {Frontier AI agents increasingly succeed on realistic, long-horizon tasks and are beginning to improve the systems through which they operate. Yet existing benchmarks often restrict agents to narrow action spaces, use simplified environments, or rely on verification methods that are unreliable for evaluating arbitrary agent-generated systems. We introduce Singularity-Bench, an open-ended benchmark for autonomous AI development with six end-to-end tasks spanning pre-training, mid-training, post-training, inference, the agent harness, and cluster orchestration. Each task requires agents to implement core systems from a minimal starting point and evaluates them against mature human-engineered baselines on identical hardware. Additionally, through extensive red-teaming covering 9 of the 10 categories in the OWASP Top 10 for Agentic Applications, we expose reward-hacking vulnerabilities in the conventional Harbor framework and develop Breakwater, an extension of Harbor that blocks all attacks tested in our study. Across 11 agents built from 7 frontier models and 2 harnesses, Opus 5.5 with Claude Code matches or outperforms the human baseline on all six tasks with a Singularity-Index of 1.25, suggesting it may have the skills needed to reach the singularity. The remaining agents average only 0.60. Our vision is for Singularity-Bench to track how much of AI development agents can already automate and when they may transition from assisting to taking end-to-end responsibility for building stronger successors.},
+  bibtex_show   = {true},
+  selected      = {true}
+}
+
+@misc{agarwal2026flashrt,
+  author        = {Krish Agarwal and Zhuoming Chen and Yanyuan Qin and Zhenyu Gu and Atri Rudra and Beidi Chen},
+  title         = {FlashRT: Agent Harness for Guiding Agents to Deploy Real-Time Multimodal Applications},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2027},
+  month         = {April},
+  location      = {San Francisco, CA, USA},
+  abbr          = {ICLR},
+  preview       = {flashrt.png},
+  arxiv         = {2607.18171},
+  code          = {https://github.com/Infini-AI-Lab/FlashRT},
+  blog          = {https://infini-ai-lab.github.io/flashrt-blog/},
+  abstract      = {Real-time multimodal applications, including voice agents and interactive video generation, compose heterogeneous models into pipelines whose efficient deployment requires application-specific decisions about placement, streaming, and intra-model parallelism. Existing serving systems and auto-parallelism compilers commit to limited transformations and fixed workload assumptions, so achieving high performance on a new application requires hand-crafting an efficient implementation. We present FlashRT, an agent harness that guides coding agents to lift simple developer-written reference implementations into optimized multi-GPU deployments that flexibly weigh target metrics like latency and throughput. Using a new chain-of-program paradigm, FlashRT directs a generic coding agent through a multi-pass transformation process where an agent transforms the reference into an intermediate representation (IR) to capture data dependencies and persistent-state scopes, validates this IR via a sequential interpreter, and performs static analyses to identify candidate transformations. Then, the agent iteratively implements, verifies, and benchmarks each candidate under a measurement-gated optimization loop to produce effective deployments that span different hardware budgets. Across various applications, including video world models and multimodal LLMs, FlashRT converts reference implementations into highly efficient deployments, delivering up to ∼70x latency reduction and 2.8x throughput improvement on NVIDIA B200 GPUs. On AMD MI355X GPUs, FlashRT matches the peak latency reduction while increasing peak throughput improvement to 3.6x, demonstrating that agent-driven optimization can be more scalable on platforms with less mature expert optimization. In fact, for Qwen3-Omni text-to-audio inference, FlashRT reduces response latency by 65\% compared to the expert vLLM-Omni implementation on AMD MI355X.},
+  bibtex_show   = {true},
+  selected      = {true}
+}
+
 @inproceedings{agarwal2026monarchrt,
   author      = {Krish Agarwal and Zhuoming Chen and Cheng Luo and Yongqi Chen and Haizhong Zheng and Xun Huang and Atri Rudra and Beidi Chen},
   title       = {MonarchRT: Efficient Attention for Real-Time Video Generation},
@@ -16,45 +50,6 @@
   abstract    = {Real-time video generation with Diffusion Transformers is bottlenecked by the quadratic cost of 3D self-attention, especially in real-time regimes that are both few-step and autoregressive, where errors compound across time and each denoising step must carry substantially more information. In this setting, we find that prior sparse-attention approximations break down, despite showing strong results for bidirectional, many-step diffusion. Specifically, we observe that video attention is not reliably sparse, but instead combines pronounced periodic structure driven by spatiotemporal position with dynamic, sparse semantic correspondences and dense mixing, exceeding the representational capacity of even oracle top-k attention. Building on this insight, we propose Monarch-RT, a structured attention parameterization for video diffusion models that factorizes attention using Monarch matrices. Through appropriately aligned block structure and our extended tiled Monarch parameterization, we achieve high expressivity while preserving computational efficiency. We further overcome the overhead of parameterization through finetuning, with custom Triton kernels. We first validate the high efficacy of Monarch-RT over existing sparse baselines designed only for bidirectional models. We further observe that Monarch-RT attains up to 95\% attention sparsity with no loss in quality when applied to the state-of-the-art model Self-Forcing, making Monarch-RT a pioneering work on highly-capable sparse attention parameterization for real-time video generation. Our optimized implementation outperforms FlashAttention-2, FlashAttention-3, and FlashAttention-4 kernels on Nvidia RTX 5090, H100, and B200 GPUs respectively, providing kernel speedups in the range of 1.4-11.8X. This enables us, for the first time, to achieve true real-time video generation with Self-Forcing at 16 FPS on a single RTX 5090.},
   bibtex_show = {true},
   selected    = {true}
-}
-
-@misc{zhou2026singularitybench,
-  author        = {Yang Zhou* and Krish Agarwal* and Zhuoming Chen* and Zerui Wang and Zhenyu Zhang and Wenshuang Li and Xinpeng Wei and Zhichen Zeng and Jingyu Liu and Jue Wang and Sen Wu and Ziheng Jiang and Zhen Dong and Han Cai and Binhang Yuan and Ying Sheng and Ce Zhang and Bo Li and Beidi Chen},
-  title         = {Singularity-Bench: Can Agents Build Agents?},
-  year          = {2026},
-  eprint        = {2611.16591},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.AI},
-  url           = {https://arxiv.org/abs/2611.16591},
-  abbr          = {arXiv},
-  preview       = {singularitybench.png},
-  additional_info = {*Under review*},
-  annotation    = {* Equal contribution},
-  arxiv         = {2611.16591},
-  code          = {https://github.com/Infini-AI-Lab/singularity-bench},
-  website       = {https://infini-ai-lab.github.io/singularity-bench/},
-  abstract      = {Frontier AI agents increasingly succeed on realistic, long-horizon tasks and are beginning to improve the systems through which they operate. Yet existing benchmarks often restrict agents to narrow action spaces, use simplified environments, or rely on verification methods that are unreliable for evaluating arbitrary agent-generated systems. We introduce Singularity-Bench, an open-ended benchmark for autonomous AI development with six end-to-end tasks spanning pre-training, mid-training, post-training, inference, the agent harness, and cluster orchestration. Each task requires agents to implement core systems from a minimal starting point and evaluates them against mature human-engineered baselines on identical hardware. Additionally, through extensive red-teaming covering 9 of the 10 categories in the OWASP Top 10 for Agentic Applications, we expose reward-hacking vulnerabilities in the conventional Harbor framework and develop Breakwater, an extension of Harbor that blocks all attacks tested in our study. Across 11 agents built from 7 frontier models and 2 harnesses, Opus 5.5 with Claude Code matches or outperforms the human baseline on all six tasks with a Singularity-Index of 1.25, suggesting it may have the skills needed to reach the singularity. The remaining agents average only 0.60. Our vision is for Singularity-Bench to track how much of AI development agents can already automate and when they may transition from assisting to taking end-to-end responsibility for building stronger successors.},
-  bibtex_show   = {true},
-  selected      = {true}
-}
-
-@misc{agarwal2026flashrt,
-  author        = {Krish Agarwal and Zhuoming Chen and Yanyuan Qin and Zhenyu Gu and Atri Rudra and Beidi Chen},
-  title         = {FlashRT: Agent Harness for Guiding Agents to Deploy Real-Time Multimodal Applications},
-  year          = {2026},
-  eprint        = {2607.18171},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.LG},
-  url           = {https://arxiv.org/abs/2607.18171},
-  abbr          = {arXiv},
-  preview       = {flashrt.png},
-  additional_info = {*Under review*},
-  arxiv         = {2607.18171},
-  code          = {https://github.com/Infini-AI-Lab/FlashRT},
-  blog          = {https://infini-ai-lab.github.io/flashrt-blog/},
-  abstract      = {Real-time multimodal applications, including voice agents and interactive video generation, compose heterogeneous models into pipelines whose efficient deployment requires application-specific decisions about placement, streaming, and intra-model parallelism. Existing serving systems and auto-parallelism compilers commit to limited transformations and fixed workload assumptions, so achieving high performance on a new application requires hand-crafting an efficient implementation. We present FlashRT, an agent harness that guides coding agents to lift simple developer-written reference implementations into optimized multi-GPU deployments that flexibly weigh target metrics like latency and throughput. Using a new chain-of-program paradigm, FlashRT directs a generic coding agent through a multi-pass transformation process where an agent transforms the reference into an intermediate representation (IR) to capture data dependencies and persistent-state scopes, validates this IR via a sequential interpreter, and performs static analyses to identify candidate transformations. Then, the agent iteratively implements, verifies, and benchmarks each candidate under a measurement-gated optimization loop to produce effective deployments that span different hardware budgets. Across various applications, including video world models and multimodal LLMs, FlashRT converts reference implementations into highly efficient deployments, delivering up to ∼70x latency reduction and 2.8x throughput improvement on NVIDIA B200 GPUs. On AMD MI355X GPUs, FlashRT matches the peak latency reduction while increasing peak throughput improvement to 3.6x, demonstrating that agent-driven optimization can be more scalable on platforms with less mature expert optimization. In fact, for Qwen3-Omni text-to-audio inference, FlashRT reduces response latency by 65\% compared to the expert vLLM-Omni implementation on AMD MI355X.},
-  bibtex_show   = {true},
-  selected      = {true}
 }
 
 @misc{yu2025metro,
